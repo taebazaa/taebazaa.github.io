@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Wedding Invitation - Thanaporn & Chalermkiat</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Mali:wght@400;600&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Mali', cursive;
+            background-color: #FEFBF6; /* Soft cream background */
+        }
+        .card-container {
+            background-color: #FFFFFF;
+            border: 1px solid #EADBC8; /* Soft brown border */
+            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+            position: relative;
+            overflow: hidden;
+        }
+        .floral-corner {
+            position: absolute;
+            width: 150px;
+            height: 150px;
+            pointer-events: none;
+        }
+        .top-left { top: -20px; left: -20px; transform: rotate(0deg); }
+        .bottom-right { bottom: -20px; right: -20px; transform: rotate(180deg); }
+        
+        /* Inspired by the watercolor flowers */
+        .text-gold { color: #B08968; } /* Muted gold/brown for names */
+        .text-main { color: #7F5539; } /* Darker brown for text */
+        .bg-accent { background-color: #FDF0E0; } /* Soft peach for accents */
+        .timeline-dot {
+            background-color: #DDB892; /* Gold dot */
+            border: 2px solid white;
+            box-shadow: 0 0 0 3px #DDB892;
+        }
+        .timeline-line {
+            border-left: 2px dashed #DDB892;
+        }
+    </style>
+</head>
+<body class="flex items-center justify-center min-h-screen p-4 sm:p-6 md:p-8">
+    <!-- Main card container -->
+    <div class="card-container w-full max-w-2xl mx-auto rounded-2xl p-6 sm:p-10 text-center relative">
+        
+        <!-- Floral Decorations using SVG -->
+        <div class="floral-corner top-left">
+            <svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+                <path d="M 50 0 A 50 50 0 0 1 100 50 L 50 50 Z" fill="#fecaca"/> <!-- Soft Red -->
+                <path d="M 0 50 A 50 50 0 0 1 50 0 L 50 50 Z" fill="#a7f3d0"/> <!-- Soft Green -->
+                <circle cx="40" cy="40" r="15" fill="#fde68a"/> <!-- Soft Yellow -->
+            </svg>
+        </div>
+        <div class="floral-corner bottom-right">
+            <svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+                <path d="M 50 0 A 50 50 0 0 1 100 50 L 50 50 Z" fill="#fecaca"/> <!-- Soft Red -->
+                <path d="M 0 50 A 50 50 0 0 1 50 0 L 50 50 Z" fill="#a7f3d0"/> <!-- Soft Green -->
+                <circle cx="40" cy="40" r="15" fill="#fde68a"/> <!-- Soft Yellow -->
+            </svg>
+        </div>
+        
+        <div class="relative z-10">
+            <!-- Countdown Timer -->
+            <div id="countdown" class="mb-6 flex justify-center space-x-2 md:space-x-4 text-main">
+                <div class="text-center bg-accent p-3 rounded-lg w-20">
+                    <div id="days" class="text-3xl font-bold">00</div>
+                    <div class="text-xs">วัน</div>
+                </div>
+                <div class="text-center bg-accent p-3 rounded-lg w-20">
+                    <div id="hours" class="text-3xl font-bold">00</div>
+                    <div class="text-xs">ชั่วโมง</div>
+                </div>
+                <div class="text-center bg-accent p-3 rounded-lg w-20">
+                    <div id="minutes" class="text-3xl font-bold">00</div>
+                    <div class="text-xs">นาที</div>
+                </div>
+                <div class="text-center bg-accent p-3 rounded-lg w-20">
+                    <div id="seconds" class="text-3xl font-bold">00</div>
+                    <div class="text-xs">วินาที</div>
+                </div>
+            </div>
+            
+            <p class="text-main font-semibold text-lg">
+                ขอเรียนเชิญเพื่อเป็นเกียรติในพิธีมงคลสมรส
+            </p>
+            
+            <h1 class="text-gold text-6xl md:text-7xl my-4 leading-none font-semibold">
+                ธนภรณ์ <br>
+                <span class="text-4xl md:text-5xl">&</span> <br>
+                เฉลิมเกียรติ
+            </h1>
+            
+            <div class="my-8 border-t border-b border-gray-200 py-4">
+                <p class="text-main font-bold text-xl">วันอาทิตย์ที่ 30 พฤศจิกายน 2568</p>
+                <p class="text-main text-lg">เวลา 07:09 น.</p>
+                <p class="text-main text-lg mt-2">ณ หอประชุมสำนักงานเทศบาลตำบลโคกตูม<br>จ.ลพบุรี</p>
+            </div>
+
+            <!-- Timeline -->
+            <div class="my-8 text-left max-w-sm mx-auto">
+                 <h2 class="text-xl font-semibold text-main text-center mb-4">กำหนดการ</h2>
+                 <div class="relative">
+                    <!-- Timeline items -->
+                    <div class="flex items-start mb-6">
+                        <div class="flex flex-col items-center mr-4">
+                            <div class="timeline-dot w-4 h-4 rounded-full mt-1"></div>
+                            <div class="timeline-line h-16"></div>
+                        </div>
+                        <div>
+                            <p class="font-bold text-main">07:09 น.</p>
+                            <p class="text-main">พิธีสงฆ์</p>
+                        </div>
+                    </div>
+                     <div class="flex items-start mb-6">
+                        <div class="flex flex-col items-center mr-4">
+                            <div class="timeline-dot w-4 h-4 rounded-full mt-1"></div>
+                            <div class="timeline-line h-16"></div>
+                        </div>
+                        <div>
+                            <p class="font-bold text-main">09:09 น.</p>
+                            <p class="text-main">พิธีแห่ขันหมาก</p>
+                        </div>
+                    </div>
+                    <div class="flex items-start mb-6">
+                        <div class="flex flex-col items-center mr-4">
+                            <div class="timeline-dot w-4 h-4 rounded-full mt-1"></div>
+                            <div class="timeline-line h-16"></div>
+                        </div>
+                        <div>
+                            <p class="font-bold text-main">10:09 น.</p>
+                            <p class="text-main">พิธีหลั่งน้ำสังข์</p>
+                        </div>
+                    </div>
+                     <div class="flex items-start">
+                        <div class="flex flex-col items-center mr-4">
+                            <div class="timeline-dot w-4 h-4 rounded-full mt-1"></div>
+                        </div>
+                        <div>
+                            <p class="font-bold text-main">11:30 น.</p>
+                            <p class="text-main">ขอเชิญร่วมรับประทานอาหาร</p>
+                        </div>
+                    </div>
+                 </div>
+            </div>
+
+            <a href="https://maps.app.goo.gl/Nua1EZuvvdRnj1ky8" target="_blank" class="inline-block bg-gold hover:bg-opacity-80 text-white font-bold py-3 px-8 rounded-full transition-transform transform hover:scale-105 shadow-lg mt-6" style="background-color: #B08968;">
+                📍 นำทางไปยังสถานที่จัดงาน
+            </a>
+            
+            <p class="text-sm text-main mt-8">
+                (ขออภัยหากมิได้มาเรียนเชิญด้วยตนเอง)
+            </p>
+        </div>
+    </div>
+
+    <script>
+        // Clear any existing interval to prevent duplicates on script re-run
+        if (window.weddingCountdownInterval) {
+            clearInterval(window.weddingCountdownInterval);
+        }
+
+        // Set the date we're counting down to
+        const countDownDate = new Date("Nov 30, 2025 07:09:00").getTime();
+
+        // Update the count down every 1 second
+        window.weddingCountdownInterval = setInterval(function() {
+
+            // Get today's date and time
+            const now = new Date().getTime();
+
+            // Find the distance between now and the count down date
+            const distance = countDownDate - now;
+
+            // Time calculations for days, hours, minutes and seconds
+            const days = Math.floor(distance / (1000 * 60 * 60 * 24));
+            const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+            const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+            const seconds = Math.floor((distance % (1000 * 60)) / 1000);
+            
+            // Function to format number with leading zero
+            const formatTime = (time) => time < 10 ? `0${time}` : time;
+
+            // Display the result in the elements if they exist
+            if (document.getElementById("days")) {
+                document.getElementById("days").innerHTML = formatTime(days);
+                document.getElementById("hours").innerHTML = formatTime(hours);
+                document.getElementById("minutes").innerHTML = formatTime(minutes);
+                document.getElementById("seconds").innerHTML = formatTime(seconds);
+            }
+
+            // If the count down is finished, write some text
+            if (distance < 0) {
+                clearInterval(window.weddingCountdownInterval);
+                if(document.getElementById("countdown")){
+                    document.getElementById("countdown").innerHTML = `<div class="text-center text-xl text-main font-bold py-4">ถึงวันมงคลสมรสแล้ว</div>`;
+                }
+            }
+        }, 1000);
+    </script>
+</body>
+</html>
